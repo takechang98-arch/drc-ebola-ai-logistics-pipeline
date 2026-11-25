@@ -4,6 +4,10 @@ An automated, zero-hallucination data extraction, quality-auditing, and geospati
 
 Powered by a lightweight local 3B-parameter LLM (`qwen2.5:3b` via Ollama) paired with deterministic Python verification gates, this pipeline transforms unstructured World Health Organization (WHO) Disease Outbreak News (DON) reports into actionable provincial logistics plans and interactive maps—while strictly blocking unverified outputs via a **Fail-Closed architecture**.
 
+## Live Interactive Demos (GitHub Pages)
+
+- **Interactive Logistics Map (`ebola_drc_logistics_map.html`):** [View Live Map](https://takechang98-arch.github.io/drc-ebola-ai-logistics-pipeline/samples/ebola_drc_logistics_map.html)
+- **Automated 7-Point QA Audit Report (`ebola_drc_audit_report.html`):** [View Live Audit Report](https://takechang98-arch.github.io/drc-ebola-ai-logistics-pipeline/samples/ebola_drc_audit_report.html)
 ---
 
 ## Key Architectural Highlights
