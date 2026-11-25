@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DRC Ebola Pipeline Audit Report</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px; background: #f8f9fa; color: #212529; }
+  h1 { color: #1a365d; border-bottom: 2px solid #1a365d; padding-bottom: 8px; }
+  h2 { color: #2b6cb0; margin-top: 28px; }
+  .success-box { background: #d4edda; border-left: 5px solid #28a745; padding: 14px; border-radius: 4px; margin-bottom: 20px; color: #155724; }
+  .alert-box { background: #fed7d7; border-left: 5px solid #c53030; padding: 14px; border-radius: 4px; margin-bottom: 20px; color: #742a2a; }
+  .card { background: #fff; border-radius: 8px; padding: 18px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; vertical-align: top; }
+  th { background: #edf2f7; font-weight: 600; }
+  .pass { background: #d4edda; color: #155724; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+  .fail { background: #f8d7da; color: #721c24; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+  pre { background: #f1f3f5; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; white-space: pre-wrap; }
+  .meta { color: #4a5568; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>DRC Ebola AI Extraction & Pipeline Audit Report</h1>
+  
+        <div class="success-box">
+            <b>Audit Passed (7/7):</b> All automated quality gates passed. Extraction pipeline is verified and ready for map rendering.
+        </div>
+        
+  <p class="meta">Generated: 2026-11-25 08:22 UTC | Model: <b>qwen2.5:3b</b> | Latency: <b>124.56s</b> | QA Score: <b>7/7 Passed</b></p>
+
+  <div class="card">
+    <h2>Step 1: Source Report Input (WHO DON Live API)</h2>
+    <p><b>Title:</b> Ebola disease caused by Bundibugyo virus- Democratic Republic of the Congo, Kenya and Nigeria (2026-11-20)</p>
+    <p><b>URL:</b> <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630" target="_blank">https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON630</a></p>
+    <p><b>Original Overview Text:</b></p>
+    <pre>Cases have been reported in five countries since the declaration of the outbreak on 15 May 2026: the Democratic Republic of the Congo, France, Kenya, Nigeria, and Uganda. The outbreaks in France and Uganda have been controlled since August, while Kenya and Nigeria continue with heightened surveillance as they count down to 42 days, completing two maximum incubation periods since the last confirmed cases were either discharged or medically evacuated from the country. On 26 October 2026, Switzerland reported the medical evacuation of the case, who received medical care in Geneva, Switzerland. The patient recovered and was discharged on 11 November testing PCR-negative for Bundibugyo virus for a second time. On 18 November 2026, the United Kingdom of Great Britain and Northern Ireland reported that a medically evacuated health and care worker from the Democratic Republic of the Congo had recovered and been discharged from hospital. Democratic Republic of the Congo An additional 945 confirmed cases, including 480 confirmed deaths, have been reported in the Democratic Republic of the Congo since the previous Disease Outbreak News was published. In the last 21-day period, as of 17 November, 1417 new confirmed cases were reported, with Ituri accounting for 668 (13% decrease) cases, Nord Kivu for 635 (8% increase) cases, Haut-Uélé for 90 (13% increase) cases, Tshopo for 20 (47% decrease) cases and Nord-Ubangi for four cases. No new cases were reported in Bas-Uélé, Sud Kivu or Sud-Ubangi during that period. As of 17 November, cumulative confirmed cases have reached 11 613, including 5678 deaths and 3148 recoveries. The overall crude CFR is 48.9%. Confirmed cases have now been identified in 68 health zones across eight provinces. Forty-eight of the 68 affected health zones reported at least one new case during the preceding 21 days, while 20 reported no recent cases. Beni, Bunia, and Mandima have reported the highest number of cases and deaths in the preceding 21 days. Ituri remains the most extensively affected province, with 28 of 36 health zones reporting cases during this outbreak, followed by Nord Kivu (17/34), Haut-Uélé (8/13), Tshopo (7/23), Bas-Uélé (4/11), Nord-Ubangi (2/11), Sud Kivu (1/34) and Sud-Ubangi (1/16). Watsa in Haut-Uélé province is the most recently affected health zone, reporting 11 confirmed cases. Six months into the BVD outbreak, the response has expanded significantly, but transmission remains persistent and geographically widespread. WHO, the national Government and partners have strengthened surveillance, treatment, laboratory capacity and community engagement, yet high community mortality, insecurity, displacement and a fragile health system continue to undermine progress. The next phase will need to focus on scaling up, but also on improving the reach, quality and impact of the response. Early detection, quality care, contact tracing, infection prevention and community trust remain critical. Sustained funding, strong coordina</pre>
+  </div>
+
+  <div class="card">
+    <h2>Step 2: LLM Reasoning & Raw JSON Output</h2>
+    <p class="meta">Prompt Tokens: 1182 | Completion Tokens: 366 | Done Reason: <code>stop</code></p>
+    <pre>{
+  &quot;_reasoning&quot;: &quot;Ituri: 668, Nord Kivu: 635, Haut-Uélé: 90, Tshopo: 20, Nord-Ubangi: 4, Bas-Uélé: 0, Sud Kivu: 0, Sud-Ubangi: 0&quot;,
+  &quot;totals&quot;: {
+    &quot;as_of_date&quot;: &quot;17 November 2026&quot;,
+    &quot;timeframe&quot;: &quot;21-day period ending 17 November 2026&quot;,
+    &quot;recent_new_cases&quot;: 1417,
+    &quot;cumulative_cases&quot;: 11613,
+    &quot;cumulative_deaths&quot;: 5678,
+    &quot;affected_health_zones&quot;: 68,
+    &quot;affected_provinces&quot;: 8
+  },
+  &quot;provinces&quot;: [
+    {
+      &quot;location&quot;: &quot;Ituri&quot;,
+      &quot;new_cases&quot;: 668
+    },
+    {
+      &quot;location&quot;: &quot;Nord Kivu&quot;,
+      &quot;new_cases&quot;: 635
+    },
+    {
+      &quot;location&quot;: &quot;Haut-Uélé&quot;,
+      &quot;new_cases&quot;: 90
+    },
+    {
+      &quot;location&quot;: &quot;Tshopo&quot;,
+      &quot;new_cases&quot;: 20
+    },
+    {
+      &quot;location&quot;: &quot;Nord-Ubangi&quot;,
+      &quot;new_cases&quot;: 4
+    },
+    {
+      &quot;location&quot;: &quot;Bas-Uélé&quot;,
+      &quot;new_cases&quot;: 0
+    },
+    {
+      &quot;location&quot;: &quot;Sud Kivu&quot;,
+      &quot;new_cases&quot;: 0
+    },
+    {
+      &quot;location&quot;: &quot;Sud-Ubangi&quot;,
+      &quot;new_cases&quot;: 0
+    }
+  ]
+}</pre>
+  </div>
+
+  <div class="card">
+    <h2>Step 3: Extracted Provinces, Deterministic Status & Source Evidence</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">Province</th>
+          <th style="width:10%; text-align:right;">New Cases</th>
+          <th style="width:18%;">Severity Tier</th>
+          <th style="width:24%;">Response Priority</th>
+          <th style="width:34%;">Source Evidence (Original Text Context)</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+            <td><b>Ituri</b></td>
+            <td style='text-align:right; font-weight:bold;'>668</td>
+            <td>High Intensity (500+)</td>
+            <td>Surge ETC &amp; isolation capacity; intensive IPC</td>
+            <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Ituri</mark> accounting for 668 (13% decrease) cases</code></td>
+        </tr>
+        
+        <tr>
+            <td><b>Nord Kivu</b></td>
+            <td style='text-align:right; font-weight:bold;'>635</td>
+            <td>High Intensity (500+)</td>
+            <td>Surge ETC &amp; isolation capacity; intensive IPC</td>
+            <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Nord Kivu</mark> for 635 (8% increase) cases</code></td>
+        </tr>
+        
+        <tr>
+            <td><b>Haut-Uélé</b></td>
+            <td style='text-align:right; font-weight:bold;'>90</td>
+            <td>Moderate (50–499)</td>
+            <td>Active case detection &amp; rapid isolation</td>
+            <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Haut-Uélé</mark> for 90 (13% increase) cases</code></td>
+        </tr>
+        
+        <tr>
+            <td><b>Tshopo</b></td>
+            <td style='text-align:right; font-weight:bold;'>20</td>
+            <td>Low / Sporadic (1–49)</td>
+            <td>Targeted contact tracing &amp; safe burials</td>
+            <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Tshopo</mark> for 20 (47% decrease) cases</code></td>
+        </tr>
+        
+        <tr>
+            <td><b>Nord-Ubangi</b></td>
+            <td style='text-align:right; font-weight:bold;'>4</td>
+            <td>Low / Sporadic (1–49)</td>
+            <td>Targeted contact tracing &amp; safe burials</td>
+            <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Nord-Ubangi</mark> for four cases</code></td>
+        </tr>
+        
+        <tr>
+            <td><b>Bas-Uélé</b></td>
+            <td style='text-align:right; font-weight:bold;'>0</td>
+            <td>Surveillance Only (0)</td>
+            <td>Zero-case monitoring &amp; cross-border screening</td>
+            <td><code>No new cases were reported in <mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Bas-Uélé</mark>, Sud Kivu or Sud-Ubangi during that period.</code></td>
+        </tr>
+        
+        <tr>
+            <td><b>Sud Kivu</b></td>
+            <td style='text-align:right; font-weight:bold;'>0</td>
+            <td>Surveillance Only (0)</td>
+            <td>Zero-case monitoring &amp; cross-border screening</td>
+            <td><code>No new cases were reported in Bas-Uélé, <mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Sud Kivu</mark> or Sud-Ubangi during that period.</code></td>
+        </tr>
+        
+        <tr>
+            <td><b>Sud-Ubangi</b></td>
+            <td style='text-align:right; font-weight:bold;'>0</td>
+            <td>Surveillance Only (0)</td>
+            <td>Zero-case monitoring &amp; cross-border screening</td>
+            <td><code>No new cases were reported in Bas-Uélé, Sud Kivu or <mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Sud-Ubangi</mark> during that period.</code></td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Step 4: Automated Quality Assurance (QA) Gate</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:32%;">Audit Check</th>
+          <th style="width:10%;">Result</th>
+          <th style="width:58%;">Diagnostic Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>1. Valid JSON Structure</b></td><td><span class='pass'>PASS</span></td><td>Successfully parsed LLM output as JSON.</td></tr>
+<tr><td><b>2. No Token Truncation</b></td><td><span class='pass'>PASS</span></td><td>done_reason=&#x27;stop&#x27; (expected &#x27;stop&#x27;).</td></tr>
+<tr><td><b>3. Reasoning Trace Populated</b></td><td><span class='pass'>PASS</span></td><td>Length=110 chars.</td></tr>
+<tr><td><b>4. Zero Placeholder Leakage</b></td><td><span class='pass'>PASS</span></td><td>No schema placeholder strings leaked.</td></tr>
+<tr><td><b>5. Province Completeness (Strict AI Extraction)</b></td><td><span class='pass'>PASS</span></td><td>Extracted 8/8 provinces (Zero-case: [&#x27;Bas-Uélé&#x27;, &#x27;Sud Kivu&#x27;, &#x27;Sud-Ubangi&#x27;]).</td></tr>
+<tr><td><b>6. Geographic Integrity &amp; Canonical Match</b></td><td><span class='pass'>PASS</span></td><td>All extracted provinces matched canonical DRC provinces.</td></tr>
+<tr><td><b>7. Arithmetic Reconciliation</b></td><td><span class='pass'>PASS</span></td><td>Sum of extracted provinces (1417) vs. reported national total (1417).</td></tr>
+
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

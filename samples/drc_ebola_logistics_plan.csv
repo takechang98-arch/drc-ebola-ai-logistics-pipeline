@@ -1,0 +1,10 @@
+﻿"Note: WHO reports do not specify supply kit counts. 'supply_kits' is a Python-simulated logistics estimate assuming 1 kit covers ~10-15 cases (PPE, disinfection, isolation supplies) plus minimum contingency stock."
+location,new_cases,tier,hub,supply_kits,action,lat,lon
+Ituri,668,High Intensity (500+),Bunia Hub,44,Surge ETC & isolation capacity; intensive IPC,1.85,29.9
+Nord Kivu,635,High Intensity (500+),Goma / Beni Hub,42,Surge ETC & isolation capacity; intensive IPC,-0.65,29.2
+Haut-Uélé,90,Moderate (50–499),Isiro Hub,6,Active case detection & rapid isolation,3.55,28.25
+Tshopo,20,Low / Sporadic (1–49),Kisangani Hub,2,Targeted contact tracing & safe burials,0.52,25.2
+Nord-Ubangi,4,Low / Sporadic (1–49),Gbadolite Hub,2,Targeted contact tracing & safe burials,3.8,21.5
+Bas-Uélé,0,Surveillance Only (0),Buta Hub,1,Zero-case monitoring & cross-border screening,3.5,24.8
+Sud Kivu,0,Surveillance Only (0),Bukavu Hub,1,Zero-case monitoring & cross-border screening,-3.1,28.3
+Sud-Ubangi,0,Surveillance Only (0),Gemena Hub,1,Zero-case monitoring & cross-border screening,3.2,19.2

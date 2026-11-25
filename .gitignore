@@ -1,0 +1,4 @@
+*.html
+*.csv
+!samples/*.html
+!samples/*.csv
