@@ -1,0 +1,13 @@
+﻿hub,current_stock_kits,lead_time_days,cold_chain_status,access_constraint
+Bunia Hub,35,7,Constrained (80% full),High security escort required
+Goma / Beni Hub,50,5,Operational,Moderate road delays
+Isiro Hub,12,10,Limited capacity,Heavy rain / unpaved road
+Kisangani Hub,25,6,Operational,River & air access stable
+Gbadolite Hub,10,12,Limited capacity,Remote air-bridge only
+Buta Hub,15,9,Operational,Seasonal road degradation
+Bukavu Hub,40,4,Operational,Lake & road access open
+Gemena Hub,12,11,Limited capacity,Remote river transport
+Mbandaka Hub,30,5,Operational,River hub active
+Lisala Hub,10,10,Limited capacity,River barge dependent
+Kindu Hub,18,8,Operational,Rail/air intermittent
+Kalemie Hub,22,7,Operational,Lake Tanganyika corridor open

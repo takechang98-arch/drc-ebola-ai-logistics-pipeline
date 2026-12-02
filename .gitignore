@@ -2,3 +2,5 @@
 *.csv
 !samples/*.html
 !samples/*.csv
+!data/logistics/hub_inventory.csv
+.venv/

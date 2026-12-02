@@ -1,10 +1,10 @@
-﻿"Note: WHO reports do not specify supply kit counts. 'supply_kits' is a Python-simulated logistics estimate assuming 1 kit covers ~10-15 cases (PPE, disinfection, isolation supplies) plus minimum contingency stock."
-location,new_cases,tier,hub,supply_kits,action,lat,lon
-Ituri,668,High Intensity (500+),Bunia Hub,44,Surge ETC & isolation capacity; intensive IPC,1.85,29.9
-Nord Kivu,635,High Intensity (500+),Goma / Beni Hub,42,Surge ETC & isolation capacity; intensive IPC,-0.65,29.2
-Haut-Uélé,90,Moderate (50–499),Isiro Hub,6,Active case detection & rapid isolation,3.55,28.25
-Tshopo,20,Low / Sporadic (1–49),Kisangani Hub,2,Targeted contact tracing & safe burials,0.52,25.2
-Nord-Ubangi,4,Low / Sporadic (1–49),Gbadolite Hub,2,Targeted contact tracing & safe burials,3.8,21.5
-Bas-Uélé,0,Surveillance Only (0),Buta Hub,1,Zero-case monitoring & cross-border screening,3.5,24.8
-Sud Kivu,0,Surveillance Only (0),Bukavu Hub,1,Zero-case monitoring & cross-border screening,-3.1,28.3
-Sud-Ubangi,0,Surveillance Only (0),Gemena Hub,1,Zero-case monitoring & cross-border screening,3.2,19.2
+﻿"Note: Required supply_kits combines epidemiological demand (1 kit per 15 cases) and HDX IOM DTM IDP buffer demand (1 kit per 25,000 IDPs), compared against hub_inventory.csv."
+iso,location,new_cases,idp_count,tier,hub,current_stock_kits,supply_kits,stock_deficit,lead_time_days,bottleneck_status,dispatch_alert,action
+CD-IT,Ituri,668,1943,High Intensity (500+),Bunia Hub,35,44,9,7,"CRITICAL SHORTAGE (-9 kits, LT: 7d)","Bunia Hub (Ituri) faces a shortage of 9 kits (lead time: 7 days), with access constraint: High security escort required, and cold chain status: Constrained (80% full).",Surge ETC & isolation capacity; intensive IPC
+CD-NK,Nord Kivu,635,28455,High Intensity (500+),Goma / Beni Hub,50,43,-7,5,ADEQUATE STOCK,No immediate stock shortage.,Surge ETC & isolation capacity; intensive IPC
+CD-HU,Haut-Uélé,90,2245,Moderate (50–499),Isiro Hub,12,6,-6,10,ADEQUATE STOCK,No immediate stock shortage.,Active case detection & rapid isolation
+CD-TO,Tshopo,20,228836,Low / Sporadic (1–49),Kisangani Hub,25,10,-15,6,ADEQUATE STOCK,No immediate stock shortage.,Targeted contact tracing & safe burials
+CD-NU,Nord-Ubangi,4,156,Low / Sporadic (1–49),Gbadolite Hub,10,1,-9,12,ADEQUATE STOCK,No immediate stock shortage.,Targeted contact tracing & safe burials
+CD-BU,Bas-Uélé,0,5801,Surveillance Only (0),Buta Hub,15,1,-14,9,ADEQUATE STOCK,No immediate stock shortage.,Zero-case monitoring & cross-border screening
+CD-SK,Sud Kivu,0,1196756,Surveillance Only (0),Bukavu Hub,40,48,8,4,"CRITICAL SHORTAGE (-8 kits, LT: 4d)","Bukavu Hub (Sud Kivu) faces a shortage of 8 kits (lead time: 4 days), with access constraint: Lake & road access open, and cold chain status: Operational.",Zero-case monitoring & cross-border screening
+CD-SU,Sud-Ubangi,0,3000,Surveillance Only (0),Gemena Hub,12,1,-11,11,ADEQUATE STOCK,No immediate stock shortage.,Zero-case monitoring & cross-border screening

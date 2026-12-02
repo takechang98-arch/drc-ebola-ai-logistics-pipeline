@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>DRC Ebola Pipeline Audit Report</title>
+<title>DRC Ebola AI Extraction & Supply Chain Audit Report</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px; background: #f8f9fa; color: #212529; }
   h1 { color: #1a365d; border-bottom: 2px solid #1a365d; padding-bottom: 8px; }
@@ -20,13 +20,13 @@
 </style>
 </head>
 <body>
-  <h1>DRC Ebola AI Extraction & Pipeline Audit Report</h1>
+  <h1>DRC Ebola AI Extraction & Supply Chain Audit Report</h1>
   
         <div class="success-box">
-            <b>Audit Passed (7/7):</b> All automated quality gates passed. Extraction pipeline is verified and ready for map rendering.
+            <b>Audit Passed (10/10):</b> All automated quality gates passed. Epidemiological extraction, HDX supply synthesis, and segmented hub alerts are verified.
         </div>
         
-  <p class="meta">Generated: 2026-11-25 08:22 UTC | Model: <b>qwen2.5:3b</b> | Latency: <b>124.56s</b> | QA Score: <b>7/7 Passed</b></p>
+  <p class="meta">Generated: 2026-12-02 01:06 UTC | Model: <b>qwen2.5:3b</b> | Total LLM Latency: <b>266.93s (Extraction: 184.22s + Alerts: 82.71s)</b> | QA Score: <b>10/10 Passed (Core Gates: 8/8, Hub Alerts: 2/2)</b></p>
 
   <div class="card">
     <h2>Step 1: Source Report Input (WHO DON Live API)</h2>
@@ -88,15 +88,16 @@
   </div>
 
   <div class="card">
-    <h2>Step 3: Extracted Provinces, Deterministic Status & Source Evidence</h2>
+    <h2>Step 3: Extracted Provinces, HDX IDP Supply Synthesis & Source Evidence</h2>
     <table>
       <thead>
         <tr>
-          <th style="width:14%;">Province</th>
-          <th style="width:10%; text-align:right;">New Cases</th>
-          <th style="width:18%;">Severity Tier</th>
-          <th style="width:24%;">Response Priority</th>
-          <th style="width:34%;">Source Evidence (Original Text Context)</th>
+          <th style="width:12%;">Province</th>
+          <th style="width:8%; text-align:right;">Cases</th>
+          <th style="width:11%; text-align:right;">HDX IDPs</th>
+          <th style="width:18%;">Hub Stock / Req</th>
+          <th style="width:21%;">Bottleneck Status</th>
+          <th style="width:30%;">Source Evidence (Original Text Context)</th>
         </tr>
       </thead>
       <tbody>
@@ -104,64 +105,72 @@
         <tr>
             <td><b>Ituri</b></td>
             <td style='text-align:right; font-weight:bold;'>668</td>
-            <td>High Intensity (500+)</td>
-            <td>Surge ETC &amp; isolation capacity; intensive IPC</td>
+            <td style='text-align:right;'>1,943</td>
+            <td>Bunia Hub (35/44 kits)</td>
+            <td><b>CRITICAL SHORTAGE (-9 kits, LT: 7d)</b></td>
             <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Ituri</mark> accounting for 668 (13% decrease) cases</code></td>
         </tr>
         
         <tr>
             <td><b>Nord Kivu</b></td>
             <td style='text-align:right; font-weight:bold;'>635</td>
-            <td>High Intensity (500+)</td>
-            <td>Surge ETC &amp; isolation capacity; intensive IPC</td>
+            <td style='text-align:right;'>28,455</td>
+            <td>Goma / Beni Hub (50/43 kits)</td>
+            <td><b>ADEQUATE STOCK</b></td>
             <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Nord Kivu</mark> for 635 (8% increase) cases</code></td>
         </tr>
         
         <tr>
             <td><b>Haut-Uélé</b></td>
             <td style='text-align:right; font-weight:bold;'>90</td>
-            <td>Moderate (50–499)</td>
-            <td>Active case detection &amp; rapid isolation</td>
+            <td style='text-align:right;'>2,245</td>
+            <td>Isiro Hub (12/6 kits)</td>
+            <td><b>ADEQUATE STOCK</b></td>
             <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Haut-Uélé</mark> for 90 (13% increase) cases</code></td>
         </tr>
         
         <tr>
             <td><b>Tshopo</b></td>
             <td style='text-align:right; font-weight:bold;'>20</td>
-            <td>Low / Sporadic (1–49)</td>
-            <td>Targeted contact tracing &amp; safe burials</td>
+            <td style='text-align:right;'>228,836</td>
+            <td>Kisangani Hub (25/10 kits)</td>
+            <td><b>ADEQUATE STOCK</b></td>
             <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Tshopo</mark> for 20 (47% decrease) cases</code></td>
         </tr>
         
         <tr>
             <td><b>Nord-Ubangi</b></td>
             <td style='text-align:right; font-weight:bold;'>4</td>
-            <td>Low / Sporadic (1–49)</td>
-            <td>Targeted contact tracing &amp; safe burials</td>
+            <td style='text-align:right;'>156</td>
+            <td>Gbadolite Hub (10/1 kits)</td>
+            <td><b>ADEQUATE STOCK</b></td>
             <td><code><mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Nord-Ubangi</mark> for four cases</code></td>
         </tr>
         
         <tr>
             <td><b>Bas-Uélé</b></td>
             <td style='text-align:right; font-weight:bold;'>0</td>
-            <td>Surveillance Only (0)</td>
-            <td>Zero-case monitoring &amp; cross-border screening</td>
+            <td style='text-align:right;'>5,801</td>
+            <td>Buta Hub (15/1 kits)</td>
+            <td><b>ADEQUATE STOCK</b></td>
             <td><code>No new cases were reported in <mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Bas-Uélé</mark>, Sud Kivu or Sud-Ubangi during that period.</code></td>
         </tr>
         
         <tr>
             <td><b>Sud Kivu</b></td>
             <td style='text-align:right; font-weight:bold;'>0</td>
-            <td>Surveillance Only (0)</td>
-            <td>Zero-case monitoring &amp; cross-border screening</td>
+            <td style='text-align:right;'>1,196,756</td>
+            <td>Bukavu Hub (40/48 kits)</td>
+            <td><b>CRITICAL SHORTAGE (-8 kits, LT: 4d)</b></td>
             <td><code>No new cases were reported in Bas-Uélé, <mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Sud Kivu</mark> or Sud-Ubangi during that period.</code></td>
         </tr>
         
         <tr>
             <td><b>Sud-Ubangi</b></td>
             <td style='text-align:right; font-weight:bold;'>0</td>
-            <td>Surveillance Only (0)</td>
-            <td>Zero-case monitoring &amp; cross-border screening</td>
+            <td style='text-align:right;'>3,000</td>
+            <td>Gemena Hub (12/1 kits)</td>
+            <td><b>ADEQUATE STOCK</b></td>
             <td><code>No new cases were reported in Bas-Uélé, Sud Kivu or <mark style='background:#fff3cd; padding:1px 4px; border-radius:3px; font-weight:bold;'>Sud-Ubangi</mark> during that period.</code></td>
         </tr>
         
@@ -187,9 +196,45 @@
 <tr><td><b>5. Province Completeness (Strict AI Extraction)</b></td><td><span class='pass'>PASS</span></td><td>Extracted 8/8 provinces (Zero-case: [&#x27;Bas-Uélé&#x27;, &#x27;Sud Kivu&#x27;, &#x27;Sud-Ubangi&#x27;]).</td></tr>
 <tr><td><b>6. Geographic Integrity &amp; Canonical Match</b></td><td><span class='pass'>PASS</span></td><td>All extracted provinces matched canonical DRC provinces.</td></tr>
 <tr><td><b>7. Arithmetic Reconciliation</b></td><td><span class='pass'>PASS</span></td><td>Sum of extracted provinces (1417) vs. reported national total (1417).</td></tr>
+<tr><td><b>8. Warehouse Inventory Freshness</b></td><td><span class='pass'>PASS</span></td><td>OK: hub_inventory.csv released on 2026-11-29 05:40 UTC (2.8 days old).</td></tr>
 
       </tbody>
     </table>
   </div>
+
+  
+        <div class="card">
+            <h2>Step 5: Segmented LLM Dispatch Alerts Audit (Critical Shortage Hubs)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:16%;">Hub / Latency</th>
+                        <th style="width:8%;">QA</th>
+                        <th style="width:46%;">Generated Alert & Deterministic Audit</th>
+                        <th style="width:30%;">Raw LLM JSON Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td><b>Bunia Hub</b><br><span class='meta'>(Ituri | 59.06s)</span></td>
+                <td><span class='pass'>PASS</span></td>
+                <td>Bunia Hub (Ituri) faces a shortage of 9 kits (lead time: 7 days), with access constraint: High security escort required, and cold chain status: Constrained (80% full).<br><span class='meta'><i>Audit: Verified exact numbers, parallel constraints, zero causal conflation.</i></span></td>
+                <td><pre style='margin:0; font-size:12px;'>{
+  &quot;dispatch_alert&quot;: &quot;Bunia Hub (Ituri) faces a shortage of 9 kits (lead time: 7 days), with access constraint: High security escort required, and cold chain status: Constrained (80% full).&quot;
+}</pre></td>
+            </tr>
+            
+            <tr>
+                <td><b>Bukavu Hub</b><br><span class='meta'>(Sud Kivu | 23.65s)</span></td>
+                <td><span class='pass'>PASS</span></td>
+                <td>Bukavu Hub (Sud Kivu) faces a shortage of 8 kits (lead time: 4 days), with access constraint: Lake &amp; road access open, and cold chain status: Operational.<br><span class='meta'><i>Audit: Verified exact numbers, parallel constraints, zero causal conflation.</i></span></td>
+                <td><pre style='margin:0; font-size:12px;'>{
+  &quot;dispatch_alert&quot;: &quot;Bukavu Hub (Sud Kivu) faces a shortage of 8 kits (lead time: 4 days), with access constraint: Lake &amp; road access open, and cold chain status: Operational.&quot;
+}</pre></td>
+            </tr>
+            </tbody>
+            </table>
+        </div>
+        
 </body>
 </html>
