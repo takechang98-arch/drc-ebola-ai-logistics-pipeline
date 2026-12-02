@@ -56,6 +56,8 @@ Powered by a lightweight local 3B-parameter LLM (`qwen2.5:3b` via Ollama) paired
 └── README.md                       # Project documentation
 ```
 
+Note on Warehouse Data (hub_inventory.csv): Simulated regional warehouse stock, lead times, and operational constraints modeled on real DRC humanitarian logistics hubs (Bunia, Goma/Beni, Bukavu, etc.) to benchmark bottleneck detection and Fail-Closed audit gates.
+
 ---
 
 ## Quick Start
